@@ -14,12 +14,12 @@ void FileManager::saveComplaints(const ComplaintManager &manager)
         return;
     }
 
-    const vector<Complaint>& complaints = manager.getComplaints();
+    const vector<Complaint> &complaints = manager.getComplaints();
 
     // Save each complaint
     for (size_t i = 0; i < complaints.size(); i++)
     {
-        const Complaint& complaint = complaints[i];
+        const Complaint &complaint = complaints[i];
 
         outFile
             << complaint.getComplaintID() << " "
@@ -50,7 +50,6 @@ void FileManager::saveComplaints(const ComplaintManager &manager)
 
     cout << "Complaints saved successfully!" << endl;
 }
-
 
 // Load all complaints
 void FileManager::loadComplaints(ComplaintManager &manager)
@@ -91,14 +90,7 @@ void FileManager::loadComplaints(ComplaintManager &manager)
         string status;
 
         // Read all seven fields
-        if (!(record
-            >> id
-            >> quoted(studentID)
-            >> quoted(category)
-            >> quoted(location)
-            >> quoted(description)
-            >> quoted(priority)
-            >> quoted(status)))
+        if (!(record >> id >> quoted(studentID) >> quoted(category) >> quoted(location) >> quoted(description) >> quoted(priority) >> quoted(status)))
         {
             cout << "Invalid record at line "
                  << lineNumber << ". Skipping..." << endl;
@@ -163,8 +155,7 @@ void FileManager::loadComplaints(ComplaintManager &manager)
             category,
             location,
             description,
-            priority
-        );
+            priority);
 
         // Restore saved status
         complaint.setStatus(status);

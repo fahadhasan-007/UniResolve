@@ -11,7 +11,6 @@ using namespace std;
 class FileManager
 {
 public:
-
     // Save all complaints into a file
     void saveComplaints(const ComplaintManager &manager);
 
