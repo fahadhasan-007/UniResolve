@@ -50,6 +50,17 @@ public:
 
     // Delete complaint
     bool deleteComplaint(int complaintID);
+
+    // For File handling
+
+    // Provides read-only access to all complaints
+    const vector<Complaint> &getComplaints() const;
+
+    // Clears all complaints
+    void clearComplaints();
+
+    // Adds a previously saved complaint
+    bool addLoadedComplaint(const Complaint &complaint);
 };
 
 #endif

@@ -195,3 +195,38 @@ bool ComplaintManager::deleteComplaint(int complaintID)
 
     return false;
 }
+// Get all complaints (read-only)
+const vector<Complaint> &ComplaintManager::getComplaints() const
+{
+    return complaints;
+}
+
+// Clear all complaints
+void ComplaintManager::clearComplaints()
+{
+    complaints.clear();
+    nextComplaintID = 1001;
+}
+
+// Add a complaint loaded from file
+bool ComplaintManager::addLoadedComplaint(const Complaint &complaint)
+{
+    int id = complaint.getComplaintID();
+
+    if (id < 1001)
+        return false;
+
+    // Check duplicate IDs
+    for (size_t i = 0; i < complaints.size(); i++)
+    {
+        if (complaints[i].getComplaintID() == id)
+            return false;
+    }
+
+    complaints.push_back(complaint);
+
+    if (id >= nextComplaintID)
+        nextComplaintID = id + 1;
+
+    return true;
+}
